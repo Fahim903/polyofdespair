@@ -1,0 +1,861 @@
+/* ============================================================
+   Round 5: The Polygon of Despair
+   Plain Codeforces-inspired stylesheet (White, flat, crisp)
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #222222;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+code, kbd, .mono {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 11px;
+  border: 1px solid #b9b9b9;
+  background-color: #f7f7f7;
+  color: #333333;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted-small {
+  color: #666666;
+  font-size: 12px;
+}
+
+#page-wrapper {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 10px 18px 36px 18px;
+}
+
+/* ---------------- Header ---------------- */
+
+#header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 10px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-main {
+  font-size: 20px;
+  font-weight: bold;
+  color: #111111;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.timer-widget {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #b9b9b9;
+  background-color: #f8f8f8;
+  padding: 5px 9px;
+}
+
+.timer-label {
+  font-size: 12px;
+  color: #555555;
+  font-weight: bold;
+}
+
+.timer-display {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 54px;
+  text-align: center;
+  color: #111111;
+}
+
+.timer-display.timer-warn {
+  color: #cc6600;
+}
+
+.timer-display.timer-end {
+  color: #cc0000;
+}
+
+.timer-custom-input {
+  width: 58px;
+  padding: 2px 5px !important;
+  font-size: 12px !important;
+  font-family: Consolas, "Courier New", monospace !important;
+}
+
+/* ---------------- Menu Box ---------------- */
+
+#menu-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #b9b9b9;
+  background-color: #ffffff;
+  margin-bottom: 14px;
+  padding: 0 10px;
+  min-height: 36px;
+  flex-wrap: wrap;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.menu-list li a {
+  display: block;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: #222222;
+  font-weight: bold;
+  font-size: 12px;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+}
+
+.menu-list li a:hover:not(.disabled) {
+  background-color: #f4f4f4;
+}
+
+.menu-list li a.active {
+  border-bottom-color: #3b5998;
+  color: #0000cc;
+}
+
+.menu-list li a.disabled {
+  color: #aaaaaa;
+  cursor: not-allowed;
+}
+
+.menu-meta {
+  font-size: 12px;
+  color: #555555;
+  padding: 4px 0;
+}
+
+/* ---------------- Roundbox ---------------- */
+
+.roundbox {
+  border: 1px solid #b9b9b9;
+  background-color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.roundbox-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  border-bottom: 1px solid #b9b9b9;
+  background-color: #f4f4f4;
+  color: #3b5998;
+  font-weight: bold;
+  font-size: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.roundbox-body {
+  padding: 12px;
+}
+
+.roundbox-body.no-pad {
+  padding: 0;
+}
+
+.title-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------------- Buttons & Inputs ---------------- */
+
+input[type="text"],
+input[type="number"],
+select {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  padding: 5px 7px;
+  border: 1px solid #b9b9b9;
+  background-color: #ffffff;
+  color: #111111;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  outline: 1px solid #3b5998;
+  border-color: #3b5998;
+}
+
+.cf-btn {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border: 1px solid #b9b9b9;
+  background-color: #efefef;
+  color: #222222;
+  cursor: pointer;
+}
+
+.cf-btn:hover:not(:disabled) {
+  background-color: #e2e2e2;
+  border-color: #888888;
+}
+
+.cf-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cf-btn-sm {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.cf-btn-primary {
+  background-color: #3b5998;
+  border-color: #2c4375;
+  color: #ffffff;
+}
+
+.cf-btn-primary:hover:not(:disabled) {
+  background-color: #2f4980;
+  border-color: #1f3159;
+}
+
+/* ---------------- Config Grid ---------------- */
+
+.config-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.config-field label {
+  font-size: 11px;
+  font-weight: bold;
+  color: #444444;
+}
+
+.config-field input[type="number"] {
+  width: 90px;
+}
+
+.config-field input[type="text"] {
+  width: 150px;
+}
+
+.config-field-wide select {
+  min-width: 280px;
+}
+
+.inline-warning {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: 1px solid #cc0000;
+  background-color: #fff2f2;
+  color: #cc0000;
+  font-size: 12px;
+}
+
+/* ---------------- Tables (Codeforces datatable) ---------------- */
+
+.instruction-bar {
+  padding: 8px 12px;
+  background-color: #fafafa;
+  border-bottom: 1px solid #e1e1e1;
+  font-size: 12px;
+  color: #444444;
+}
+
+.datatable-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.datatable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.datatable th,
+.datatable td {
+  border-bottom: 1px solid #e1e1e1;
+  border-right: 1px solid #e1e1e1;
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.datatable th:last-child,
+.datatable td:last-child {
+  border-right: none;
+}
+
+.datatable thead th {
+  background-color: #f4f4f4;
+  border-bottom: 1px solid #b9b9b9;
+  font-size: 12px;
+  font-weight: bold;
+  color: #222222;
+}
+
+.datatable tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.entry-no-input {
+  width: 100%;
+  font-weight: bold;
+}
+
+.entry-coords-input {
+  width: 100%;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+}
+
+.parsed-preview {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  color: #444444;
+  word-break: break-word;
+}
+
+.preview-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  padding: 1px 5px;
+  border: 1px solid #cccccc;
+  background-color: #f4f4f4;
+  color: #444444;
+}
+
+.preview-badge.ok {
+  border-color: #008000;
+  color: #008000;
+  background-color: #f0fff0;
+}
+
+.preview-badge.warn {
+  border-color: #cc6600;
+  color: #cc6600;
+  background-color: #fff8eb;
+}
+
+.submit-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: #f8f8f8;
+  border-top: 1px solid #e1e1e1;
+}
+
+/* ---------------- Slideshow Controls & Breadcrumbs ---------------- */
+
+.slideshow-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #f4f4f4;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.slide-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.step-crumb {
+  padding: 2px 7px;
+  border: 1px solid #cccccc;
+  background-color: #ffffff;
+  color: #666666;
+}
+
+.step-crumb.active {
+  border-color: #3b5998;
+  background-color: #3b5998;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.step-crumb.done {
+  border-color: #b9b9b9;
+  color: #222222;
+}
+
+.slide-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------------- Table Slideshow Tokens ---------------- */
+
+.slideshow-table td {
+  font-size: 15px;
+  padding: 10px 12px;
+}
+
+.pid-cell {
+  font-weight: bold;
+  color: #0000cc;
+  font-size: 15px;
+}
+
+.coord-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 16px;
+}
+
+.coord-arrow {
+  color: #888888;
+  font-weight: normal;
+}
+
+.coord-chip {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid #d5d5d5;
+  background-color: #ffffff;
+}
+
+.coord-chip.chip-flagged {
+  border-color: #ff0000;
+  background-color: #ffe8e8;
+}
+
+.num-red {
+  color: #ff0000;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.coord-chip.chip-collision {
+  border-color: #ff0000;
+  background-color: #ffd6d6;
+  color: #ff0000;
+  font-weight: bold;
+}
+
+.empty-seq {
+  color: #999999;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.stage-banner {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e1e1e1;
+  background-color: #fff8f8;
+  color: #990000;
+  font-size: 13px;
+}
+
+.stage-banner.ok-banner {
+  background-color: #f3fbf3;
+  color: #006600;
+}
+
+.slide-footer-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: #f8f8f8;
+  border-top: 1px solid #e1e1e1;
+}
+
+.note-red {
+  color: #cc0000;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.note-ok {
+  color: #008000;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.note-muted {
+  color: #666666;
+  font-size: 12px;
+}
+
+/* ---------------- Graph Stage ---------------- */
+
+.graph-stage-layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 780px) {
+  .graph-stage-layout {
+    flex-wrap: wrap;
+  }
+}
+
+.canvas-pane {
+  flex: 0 0 auto;
+  border: 1px solid #cccccc;
+  background-color: #ffffff;
+  padding: 6px;
+}
+
+#polygon-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.graph-info-pane {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-block {
+  border: 1px solid #d9d9d9;
+  background-color: #fafafa;
+  padding: 9px 11px;
+}
+
+.info-block-title {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #555555;
+  margin-bottom: 6px;
+}
+
+.vertices-list {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.edge-log {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.edge-log li {
+  margin-bottom: 3px;
+}
+
+.edge-log li.log-ok {
+  color: #008000;
+}
+
+.edge-log li.log-err {
+  color: #ff0000;
+  font-weight: bold;
+}
+
+.verdict-box {
+  border: 2px solid #b9b9b9;
+  padding: 12px 14px;
+  background-color: #f8f8f8;
+}
+
+.verdict-box.pending {
+  border-color: #b9b9b9;
+}
+
+.verdict-box.survived {
+  border-color: #008000;
+  background-color: #f0fff0;
+}
+
+.verdict-box.eliminated {
+  border-color: #ff0000;
+  background-color: #fff0f0;
+}
+
+.verdict-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+.verdict-main {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.verdict-box.survived .verdict-main {
+  color: #008000;
+}
+
+.verdict-box.eliminated .verdict-main {
+  color: #ff0000;
+}
+
+.verdict-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #333333;
+}
+
+/* ---------------- Standings Table ---------------- */
+
+.standings-table td {
+  padding: 8px 10px;
+}
+
+.standings-row {
+  cursor: pointer;
+}
+
+.standings-row:hover {
+  background-color: #eef4ff !important;
+}
+
+.standings-row.cutoff-advance {
+  background-color: #f5fff5;
+}
+
+.standings-row.cutoff-divider td {
+  border-bottom: 2px dashed #cc0000;
+}
+
+.rank-cell {
+  font-weight: bold;
+  font-size: 15px;
+  text-align: center !important;
+}
+
+.area-cell {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.verdict-ac {
+  color: #008000;
+  font-weight: bold;
+}
+
+.verdict-wa {
+  color: #ff0000;
+  font-weight: bold;
+}
+
+.mini-svg {
+  border: 1px solid #dddddd;
+  background-color: #ffffff;
+  display: block;
+}
+
+.tournament-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background-color: #f4f4f4;
+  border-top: 1px solid #b9b9b9;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tournament-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tournament-left input[type="number"] {
+  width: 64px;
+}
+
+/* ---------------- Modal ---------------- */
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 780px;
+  margin: 0;
+}
+
+.modal-body-flex {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.modal-details {
+  flex: 1;
+  min-width: 220px;
+  font-size: 13px;
+}
+
+/* ---------------- Fullscreen Timer Overlay ---------------- */
+
+.fs-timer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ffffff;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.fs-timer-display {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(100px, 22vw, 240px);
+  font-weight: bold;
+  line-height: 1;
+  color: #111111;
+  user-select: none;
+}
+
+.fs-timer-display.timer-warn {
+  color: #cc6600;
+}
+
+.fs-timer-display.timer-end {
+  color: #cc0000;
+}
+
+.fs-timer-controls {
+  position: fixed;
+  bottom: 24px;
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.fs-timer-controls:hover,
+.fs-timer-controls.visible {
+  opacity: 1;
+}
+
+#graph-participant-heading {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1.1;
+  color: #0000cc;
+}
+
+/* ---------------- Fullscreen Slideshow Mode ---------------- */
+
+body.os-fullscreen #header,
+body.os-fullscreen #menu-box {
+  display: none;
+}
+
+body.os-fullscreen #page-wrapper {
+  max-width: 1320px;
+  width: 96%;
+  padding: 14px 16px 24px 16px;
+}
+
+body.os-fullscreen .slide-steps {
+  display: none;
+}
+
+body.os-fullscreen .slideshow-toolbar {
+  justify-content: flex-end;
+}
+
+body.os-fullscreen #stage-subtitle,
+body.os-fullscreen .stage-banner,
+body.os-fullscreen #slideshow-table th:nth-child(3),
+body.os-fullscreen #slideshow-table td:nth-child(3),
+body.os-fullscreen .slide-footer-action .muted-small,
+body.os-fullscreen #rank-summary-counts {
+  display: none !important;
+}
+
+body.os-fullscreen .slide-footer-action {
+  justify-content: flex-end;
+}

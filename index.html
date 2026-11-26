@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polygon of Despair</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="page-wrapper">
+    <!-- Classic Codeforces-style Header -->
+    <header id="header">
+      <div class="header-left">
+        <div class="brand-text">
+          <span class="brand-main">Polygon of Despair</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="timer-widget" title="Round Timer">
+          <span class="timer-label">Clock:</span>
+          <span id="timer-display" class="timer-display">01:30</span>
+          <button type="button" id="timer-toggle-btn" class="cf-btn cf-btn-sm">Start</button>
+          <button type="button" id="timer-60-btn" class="cf-btn cf-btn-sm">60s</button>
+          <button type="button" id="timer-90-btn" class="cf-btn cf-btn-sm">90s</button>
+          <input type="number" id="timer-custom-input" class="timer-custom-input" min="1" max="3600" placeholder="sec" title="Custom duration in seconds" />
+          <button type="button" id="timer-custom-btn" class="cf-btn cf-btn-sm">Set</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Strip -->
+    <nav id="menu-box">
+      <ul class="menu-list">
+        <li><a href="#" id="nav-setup" class="active">Entry &amp; Setup</a></li>
+        <li><a href="#" id="nav-slideshow" class="disabled">Slideshow</a></li>
+        <li><a href="#" id="nav-standings" class="disabled">Standings</a></li>
+      </ul>
+      <div class="menu-meta">
+        <span id="active-rule-badge">Rule: Rook (Distinct X &amp; Distinct Y)</span>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="content">
+      <!-- ==================== SETUP & ENTRY VIEW ==================== -->
+      <section id="setup-view">
+        <div class="roundbox">
+          <div class="roundbox-title">
+            <span>Round Configuration</span>
+            <span id="subround-badge" class="muted-small">Sub-Round 1</span>
+          </div>
+          <div class="roundbox-body">
+            <div class="config-grid">
+              <div class="config-field">
+                <label for="cfg-round-name">Round Name</label>
+                <input type="text" id="cfg-round-name" value="Sub-Round 1" />
+              </div>
+              <div class="config-field">
+                <label for="cfg-k">Vertices (k)</label>
+                <input type="number" id="cfg-k" value="4" min="3" max="12" />
+              </div>
+              <div class="config-field">
+                <label for="cfg-min">Range Min</label>
+                <input type="number" id="cfg-min" value="1" min="-100" max="100" />
+              </div>
+              <div class="config-field">
+                <label for="cfg-max">Range Max</label>
+                <input type="number" id="cfg-max" value="12" min="-100" max="100" />
+              </div>
+              <div class="config-field">
+                <label for="cfg-count">Participants (N)</label>
+                <input type="number" id="cfg-count" value="6" min="1" max="100" />
+              </div>
+              <div class="config-field">
+                <label for="cfg-eliminate">Eliminate Count</label>
+                <input type="number" id="cfg-eliminate" value="2" min="0" max="100" />
+              </div>
+              <div class="config-field config-field-wide">
+                <label for="cfg-rule">Uniqueness Rule</label>
+                <select id="cfg-rule">
+                  <option value="rook" selected>Option B: Rook Rule (Distinct X's, Distinct Y's)</option>
+                  <option value="global">Global Unique (No number repeated anywhere)</option>
+                  <option value="points">Distinct Vertices Only (Numbers may repeat)</option>
+                </select>
+              </div>
+            </div>
+            <div id="config-warning" class="inline-warning hidden"></div>
+          </div>
+        </div>
+
+        <div class="roundbox">
+          <div class="roundbox-title">
+            <span>Participant Submissions</span>
+            <div class="title-actions">
+              <button type="button" id="btn-load-demo" class="cf-btn cf-btn-sm">Load Sample Data</button>
+              <button type="button" id="btn-clear-inputs" class="cf-btn cf-btn-sm">Clear Inputs</button>
+            </div>
+          </div>
+          <div class="roundbox-body no-pad">
+            <div class="instruction-bar">
+              Format: single line of space-separated numbers, e.g.
+              <code>5 6 0 2 1 9 10 15</code> &rarr;
+              <code>(5,6) &gt; (0,2) &gt; (1,9) &gt; (10,15)</code>.
+              Press <kbd>Enter</kbd> to jump to the next participant.
+            </div>
+
+            <div class="datatable-wrap">
+              <table class="datatable" id="entry-table">
+                <thead>
+                  <tr>
+                    <th style="width: 44px;">#</th>
+                    <th style="width: 140px;">Participant No</th>
+                    <th>Coordinates Input (space-separated)</th>
+                    <th style="width: 340px;">Parsed Preview</th>
+                  </tr>
+                </thead>
+                <tbody id="entry-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="submit-bar">
+              <div class="submit-bar-left muted-small" id="entry-summary">
+                0 / 6 entries filled
+              </div>
+              <button type="button" id="btn-start-slideshow" class="cf-btn cf-btn-primary">
+                Submit &amp; Start Slideshow &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDESHOW VIEW ==================== -->
+      <section id="slideshow-view" class="hidden">
+        <!-- Slideshow Progress & Controls -->
+        <div class="roundbox slideshow-control-box">
+          <div class="slideshow-toolbar">
+            <div class="slide-steps" id="slide-breadcrumbs">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="slide-buttons">
+              <button type="button" id="btn-back-edit" class="cf-btn cf-btn-sm">&larr; Edit Entries</button>
+              <button type="button" id="btn-slide-fullscreen" class="cf-btn cf-btn-sm">Fullscreen</button>
+              <button type="button" id="btn-slide-prev" class="cf-btn">&larr; Prev</button>
+              <button type="button" id="btn-slide-next" class="cf-btn cf-btn-primary">Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Slides (Stages 0 to 4) -->
+        <div id="slide-table-stage" class="roundbox">
+          <div class="roundbox-title">
+            <span id="stage-title">Submitted Coordinates</span>
+            <span id="stage-subtitle" class="muted-small"></span>
+          </div>
+          <div class="roundbox-body no-pad">
+            <div id="stage-banner" class="stage-banner hidden"></div>
+            <div class="datatable-wrap">
+              <table class="datatable slideshow-table" id="slideshow-table">
+                <thead>
+                  <tr>
+                    <th style="width: 140px;">Participant No</th>
+                    <th>Coordinate Sequence</th>
+                    <th style="width: 240px;">Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="slideshow-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+            <div class="slide-footer-action">
+              <span class="muted-small">Shortcut: <kbd>Space</kbd> or <kbd>&rarr;</kbd> for next slide</span>
+              <button type="button" id="btn-stage-cta" class="cf-btn cf-btn-primary">Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Participant Graph Slide (Stage 5) -->
+        <div id="slide-graph-stage" class="roundbox hidden">
+          <div class="roundbox-title">
+            <span id="graph-participant-heading">1</span>
+            <div class="title-actions">
+              <span id="graph-progress-label" class="muted-small">1 / 6</span>
+              <button type="button" id="btn-replay-graph" class="cf-btn cf-btn-sm">Replay</button>
+              <button type="button" id="btn-instant-graph" class="cf-btn cf-btn-sm">Show Instantly</button>
+              <button type="button" id="btn-skip-to-rank" class="cf-btn cf-btn-sm">Skip to Rank &raquo;</button>
+            </div>
+          </div>
+          <div class="roundbox-body">
+            <div class="graph-stage-layout">
+              <div class="canvas-pane">
+                <canvas id="polygon-canvas" width="480" height="480"></canvas>
+              </div>
+              <div class="graph-info-pane">
+                <div class="info-block">
+                  <div class="info-block-title">Surviving Vertices</div>
+                  <div id="graph-vertices-list" class="vertices-list mono"></div>
+                </div>
+
+                <div class="info-block">
+                  <div class="info-block-title">Edge-by-Edge Trace</div>
+                  <ol id="graph-edge-log" class="edge-log mono"></ol>
+                </div>
+
+                <div id="graph-verdict-box" class="verdict-box pending">
+                  <div class="verdict-label">Status</div>
+                  <div id="graph-verdict-main" class="verdict-main">Plotting vertices...</div>
+                  <div id="graph-verdict-sub" class="verdict-sub"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Standings / Rank Slide (Stage 6) -->
+        <div id="slide-rank-stage" class="roundbox hidden">
+          <div class="roundbox-title">
+            <span id="rank-title">Final Standings &mdash; Sub-Round 1</span>
+            <span id="rank-summary-counts" class="muted-small"></span>
+          </div>
+          <div class="roundbox-body no-pad">
+            <div class="datatable-wrap">
+              <table class="datatable standings-table" id="standings-table">
+                <thead>
+                  <tr>
+                    <th style="width: 60px;">#</th>
+                    <th style="width: 140px;">Participant No</th>
+                    <th>Final Vertices</th>
+                    <th style="width: 220px;">Verdict</th>
+                    <th style="width: 100px;">Area</th>
+                    <th style="width: 90px;">Graph</th>
+                  </tr>
+                </thead>
+                <tbody id="standings-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Next Sub-Round Progression Bar -->
+            <div class="tournament-bar">
+              <div class="tournament-left">
+                <label for="advance-count">Eliminate Count:</label>
+                <input type="number" id="advance-count" value="2" min="0" max="100" />
+                <span id="standings-advance-note" class="muted-small"></span>
+                <button type="button" id="btn-advance-next" class="cf-btn cf-btn-primary">
+                  Start Next Sub-Round with Survivors &rarr;
+                </button>
+              </div>
+              <div class="tournament-right">
+                <button type="button" id="btn-new-same-players" class="cf-btn">
+                  New Round (All Participants)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Simple Modal for Inspecting Any Participant Polygon from Standings -->
+  <div id="inspect-modal" class="modal-backdrop hidden">
+    <div class="modal-box roundbox">
+      <div class="roundbox-title">
+        <span id="modal-title">Participant Graph</span>
+        <button type="button" id="modal-close-btn" class="cf-btn cf-btn-sm">Close [Esc]</button>
+      </div>
+      <div class="roundbox-body modal-body-flex">
+        <canvas id="modal-canvas" width="460" height="460"></canvas>
+        <div id="modal-details" class="modal-details"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Timer Overlay -->
+  <div id="timer-fullscreen-overlay" class="fs-timer-overlay hidden">
+    <div id="fs-timer-display" class="fs-timer-display">01:30</div>
+    <div id="fs-timer-controls" class="fs-timer-controls">
+      <button type="button" id="fs-timer-pause-btn" class="cf-btn">Pause</button>
+      <button type="button" id="fs-timer-exit-btn" class="cf-btn">Exit [Esc]</button>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
