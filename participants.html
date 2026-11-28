@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Participants Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="page-wrapper">
+    <!-- Classic Codeforces-style Header -->
+    <header id="header">
+      <div class="header-left">
+        <div class="brand-text">
+          <span class="brand-main">Participants Manager</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="title-actions">
+          <span id="roster-db-badge" class="db-badge">Checking storage...</span>
+          <button type="button" id="btn-roster-save-top" class="cf-btn cf-btn-sm cf-btn-primary">Save</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter & Stats Strip -->
+    <nav id="menu-box">
+      <ul class="menu-list">
+        <li><a href="#" id="filter-all" class="active">All</a></li>
+        <li><a href="#" id="filter-active">Active</a></li>
+        <li><a href="#" id="filter-eliminated">Eliminated</a></li>
+      </ul>
+      <div class="menu-meta roster-filter-meta">
+        <span id="roster-stats" class="muted-small">Total: 0 | Active: 0 | Eliminated: 0</span>
+        <input type="text" id="roster-search" class="roster-search-input" placeholder="Search #, Roll, Name..." />
+      </div>
+    </nav>
+
+    <!-- Main Spreadsheet -->
+    <main id="content">
+      <div class="roundbox">
+        <div class="roundbox-title">
+          <span>Participants Roster</span>
+          <div class="title-actions roster-actions">
+            <label for="roster-start-num" class="muted-small">Start #:</label>
+            <input type="number" id="roster-start-num" class="roster-start-input" value="1" min="0" max="99999" />
+            <button type="button" id="btn-roster-autonum" class="cf-btn cf-btn-sm">Auto-Assign Numbers</button>
+            <button type="button" id="btn-roster-sort" class="cf-btn cf-btn-sm">Sort by Number</button>
+            <button type="button" id="btn-roster-add" class="cf-btn cf-btn-sm">+ Row</button>
+            <button type="button" id="btn-roster-add5" class="cf-btn cf-btn-sm">+5 Rows</button>
+          </div>
+        </div>
+
+        <div class="roundbox-body no-pad">
+          <div class="instruction-bar">
+            Spreadsheet grid: use <kbd>Tab</kbd>, <kbd>Enter</kbd>, or <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> keys to move across cells.
+            Paste columns directly from Excel or Google Sheets. Click <strong>Active / Eliminated</strong> to toggle status.
+          </div>
+
+          <div id="roster-warning" class="inline-warning roster-warning hidden"></div>
+
+          <div class="datatable-wrap">
+            <table class="sheet-table" id="roster-table">
+              <thead>
+                <tr>
+                  <th class="sheet-row-head">#</th>
+                  <th style="width: 115px;">Number</th>
+                  <th style="width: 165px;">Roll</th>
+                  <th>Name</th>
+                  <th style="width: 110px;">Status</th>
+                  <th style="width: 170px;">Round / Note</th>
+                  <th style="width: 44px;"></th>
+                </tr>
+              </thead>
+              <tbody id="roster-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submit-bar" style="flex-wrap: wrap; gap: 10px;">
+            <div class="quick-elim-group">
+              <label for="quick-elim-nums" class="muted-small"><strong>Eliminate #s:</strong></label>
+              <input type="text" id="quick-elim-nums" class="quick-elim-input" placeholder="e.g. 4 7 12" />
+              <input type="text" id="quick-elim-note" class="roster-search-input" style="width: 120px;" placeholder="Round note (opt)" />
+              <button type="button" id="btn-quick-elim" class="cf-btn cf-btn-sm">Mark Eliminated</button>
+            </div>
+
+            <div class="title-actions">
+              <button type="button" id="btn-roster-export" class="cf-btn cf-btn-sm">Export CSV</button>
+              <button type="button" id="btn-roster-restore" class="cf-btn cf-btn-sm">Restore All Active</button>
+              <button type="button" id="btn-roster-clear" class="cf-btn cf-btn-sm">Clear All</button>
+              <button type="button" id="btn-roster-save" class="cf-btn cf-btn-primary">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="participants.js"></script>
+</body>
+</html>

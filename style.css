@@ -859,3 +859,232 @@ body.os-fullscreen #rank-summary-counts {
 body.os-fullscreen .slide-footer-action {
   justify-content: flex-end;
 }
+
+/* ---------------- Participants Spreadsheet UI ---------------- */
+
+.roster-title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.roster-actions {
+  flex-wrap: wrap;
+}
+
+.roster-start-input {
+  width: 62px;
+  padding: 2px 6px !important;
+  font-size: 12px !important;
+  font-family: Consolas, "Courier New", monospace !important;
+}
+
+.db-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: normal;
+  border: 1px solid #cccccc;
+  background-color: #ffffff;
+  color: #555555;
+}
+
+.db-badge.db-cloud {
+  border-color: #008000;
+  color: #008000;
+  background-color: #f0fff0;
+}
+
+.db-badge.db-local {
+  border-color: #b9b9b9;
+  color: #555555;
+  background-color: #f8f8f8;
+}
+
+.db-badge.db-saving {
+  border-color: #3b5998;
+  color: #3b5998;
+  background-color: #eef3ff;
+}
+
+.db-badge.db-error {
+  border-color: #cc0000;
+  color: #cc0000;
+  background-color: #fff2f2;
+}
+
+.roster-warning {
+  margin: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.sheet-table th,
+.sheet-table td {
+  border: 1px solid #d4d4d4;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.sheet-table thead th {
+  background-color: #f2f2f2;
+  border-bottom: 2px solid #b9b9b9;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #222222;
+  text-align: left;
+  user-select: none;
+}
+
+.sheet-row-head {
+  width: 44px;
+  background-color: #f4f4f4;
+  color: #666666;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  text-align: center !important;
+  user-select: none;
+}
+
+.sheet-cell {
+  background-color: #ffffff;
+}
+
+.sheet-cell.cell-dup {
+  background-color: #fff0f0;
+}
+
+.sheet-input {
+  display: block;
+  width: 100%;
+  height: 33px;
+  padding: 6px 10px !important;
+  border: none !important;
+  background: transparent !important;
+  font-size: 13px;
+  color: #111111;
+}
+
+.sheet-input.col-number {
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: bold;
+  color: #0000cc;
+}
+
+.sheet-input.col-roll {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.sheet-input:focus {
+  outline: none !important;
+  box-shadow: inset 0 0 0 2px #1f6feb;
+  background-color: #f8fbff !important;
+}
+
+.sheet-del-cell {
+  text-align: center;
+  background-color: #fafafa;
+}
+
+.sheet-del-btn {
+  width: 100%;
+  height: 33px;
+  border: none;
+  background: transparent;
+  color: #999999;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sheet-del-btn:hover {
+  color: #cc0000;
+  background-color: #fff0f0;
+}
+
+.entry-roster-hint {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #666666;
+  line-height: 1.2;
+}
+
+.sheet-row-eliminated td.sheet-cell,
+.sheet-row-eliminated td.sheet-status-cell {
+  background-color: #fff4f4;
+}
+
+.sheet-row-eliminated .sheet-input.col-name,
+.sheet-row-eliminated .sheet-input.col-roll {
+  color: #888888;
+  text-decoration: line-through;
+}
+
+.sheet-status-cell {
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.status-toggle-btn {
+  display: block;
+  width: 100%;
+  height: 33px;
+  border: none;
+  background: transparent;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.status-toggle-btn.is-active {
+  color: #008000;
+}
+
+.status-toggle-btn.is-active:hover {
+  background-color: #f0fff0;
+}
+
+.status-toggle-btn.is-eliminated {
+  color: #cc0000;
+}
+
+.status-toggle-btn.is-eliminated:hover {
+  background-color: #ffe8e8;
+}
+
+.roster-filter-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.roster-search-input {
+  width: 190px;
+  padding: 3px 7px !important;
+  font-size: 12px !important;
+}
+
+.quick-elim-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.quick-elim-input {
+  width: 210px;
+  padding: 4px 7px !important;
+  font-size: 12px !important;
+  font-family: Consolas, "Courier New", monospace !important;
+}
