@@ -804,6 +804,15 @@ select:focus {
   color: #cc0000;
 }
 
+.fs-timer-params {
+  margin-top: 24px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(24px, 3.8vw, 44px);
+  font-weight: bold;
+  color: #3b5998;
+  user-select: none;
+}
+
 .fs-timer-controls {
   position: fixed;
   bottom: 24px;

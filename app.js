@@ -119,6 +119,7 @@
     timerCustomBtn: document.getElementById('timer-custom-btn'),
     fsTimerOverlay: document.getElementById('timer-fullscreen-overlay'),
     fsTimerDisplay: document.getElementById('fs-timer-display'),
+    fsTimerParams: document.getElementById('fs-timer-params'),
     fsTimerControls: document.getElementById('fs-timer-controls'),
     fsTimerPauseBtn: document.getElementById('fs-timer-pause-btn'),
     fsTimerExitBtn: document.getElementById('fs-timer-exit-btn')
@@ -1553,6 +1554,13 @@
 
   function enterTimerFullscreen() {
     state.timer.fullscreenActive = true;
+    const kVal = Math.max(3, parseInt(dom.cfgK.value, 10) || state.config.k || 4);
+    const minParsed = parseInt(dom.cfgMin.value, 10);
+    const maxParsed = parseInt(dom.cfgMax.value, 10);
+    const minVal = Number.isFinite(minParsed) ? minParsed : state.config.minVal;
+    const maxVal = Number.isFinite(maxParsed) ? maxParsed : state.config.maxVal;
+    dom.fsTimerParams.textContent = `k = ${kVal}   |   Range: ${minVal} to ${maxVal}`;
+
     dom.fsTimerOverlay.classList.remove('hidden');
     dom.fsTimerControls.classList.remove('visible');
     if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
